@@ -8,19 +8,25 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<div class="announce"><a href="menu.html#quote" data-en="custom cakes · sweet tables · mâm cúng · event bars — request a quote" data-vi="bánh kem · bàn tiệc ngọt · mâm cúng · quầy sự kiện — nhận báo giá">custom cakes · sweet tables · mâm cúng · event bars — request a quote</a></div>
+
 <header>
   <div class="navrow">
     <a class="brand" href="index.html"><img src="images/logo.png" alt="Two Sisters Tampa"></a>
-    <nav class="navlinks">
-      <div class="langtoggle"><button data-lang="en" class="active">EN</button><button data-lang="vi">VI</button></div>
+    <nav class="sitelinks" aria-label="Main">
+      <a href="index.html" aria-current="page" data-en="Home" data-vi="Trang Chủ">Home</a>
       <a href="menu.html" data-en="Menu" data-vi="Menu">Menu</a>
-      <a class="cta-btn" href="menu.html#quote" data-en="Get a Quote" data-vi="Nhận Báo Giá">Get a Quote</a>
+      <a href="gallery.html" data-en="Gallery" data-vi="Thư Viện Ảnh">Gallery</a>
     </nav>
+    <div class="navactions">
+      <div class="langtoggle"><button data-lang="en" class="active">EN</button><button data-lang="vi">VI</button></div>
+      <a class="cta-btn" href="menu.html#quote" data-en="Get a Quote" data-vi="Nhận Báo Giá">Get a Quote</a>
+    </div>
   </div>
 </header>
 
@@ -28,7 +34,7 @@
   <div class="wrap">
     <p class="tag" data-en="Custom Cakes · Asian-Inspired Desserts · Sweet Tables · Event Bars" data-vi="Bánh Kem Đặt Riêng · Bánh Á Đông · Bàn Tiệc Ngọt · Quầy Sự Kiện">Custom Cakes · Asian-Inspired Desserts · Sweet Tables · Event Bars</p>
     <h1><span data-en="Sweetness, made" data-vi="Ngọt ngào, làm từ">Sweetness, made</span><br><span data-en="with intention." data-vi="tâm huyết.">with intention.</span></h1>
-    <p class="sub" data-en="From matcha-laced celebration cakes to Vietnamese salted-egg sponge and a full matcha bar for your reception — every order is made from scratch, for your date, your guests, your story." data-vi="Từ bánh kem sinh nhật vị matcha đến bông lan trứng muối và quầy matcha đầy đủ cho tiệc của bạn — mọi đơn hàng đều làm thủ công, theo ngày, theo khách, theo câu chuyện riêng của bạn.">From matcha-laced celebration cakes to Vietnamese salted-egg sponge and a full matcha bar for your reception — every order is made from scratch, for your date, your guests, your story.</p>
+    <p class="sub" data-en="From custom wedding cakes to lovely dessert catering service and a full matcha bar for your reception — every order is made from scratch, for your date, your guests, your story." data-vi="Từ bánh kem cưới đến bàn tiệc tráng miệng bắt mắt và quầy matcha đầy đủ cho tiệc của bạn — mọi đơn hàng đều làm thủ công, theo ngày, theo khách, theo câu chuyện riêng của bạn.">From custom wedding cakes to lovely dessert catering service and a full matcha bar for your reception — every order is made from scratch, for your date, your guests, your story.</p>
     <div class="hero-actions">
       <a class="cta-btn" href="menu.html" data-en="View Full Menu" data-vi="Xem Toàn Bộ Menu">View Full Menu</a>
       <a class="cta-btn ghost" href="menu.html#quote" data-en="Get a Quote" data-vi="Nhận Báo Giá">Get a Quote</a>
@@ -36,6 +42,31 @@
     <!-- <div class="hero-img"><img src="images/hero.svg" alt="Placeholder — add a hero photo of your bakery or a signature cake here"></div> -->
   </div>
 </section>
+
+<!-- Sticker marquee. This list is shown once here; js/script.js repeats it to fill the
+     width and loops it continuously. To add a sticker, add another <img> line (same
+     style="--h:<its pixel height>"). Speed: data-speed = pixels per second. -->
+<div class="marquee" data-marquee data-speed="45" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-set">
+      <img src="images/stickers/01-logo.webp" alt="" width="329" height="300" style="--h:300">
+      <img src="images/stickers/07-team-baking.webp" alt="" width="322" height="300" style="--h:300">
+      <img src="images/stickers/02-baking-with-love.webp" alt="" width="295" height="300" style="--h:300">
+      <img src="images/stickers/09-stand-mixer.webp" alt="" width="291" height="250" style="--h:250">
+      <img src="images/stickers/03-bake-happy.webp" alt="" width="223" height="300" style="--h:300">
+      <img src="images/stickers/08-baking-ingredients.webp" alt="" width="348" height="300" style="--h:300">
+      <img src="images/stickers/04-sweet-moments.webp" alt="" width="290" height="300" style="--h:300">
+      <img src="images/stickers/10-baking-utensils.webp" alt="" width="249" height="253" style="--h:253">
+      <img src="images/stickers/05-yummy.webp" alt="" width="340" height="300" style="--h:300">
+      <img src="images/stickers/11-pastries.webp" alt="" width="336" height="241" style="--h:241">
+      <img src="images/stickers/06-little-sweet-things.webp" alt="" width="321" height="300" style="--h:300">
+      <img src="images/stickers/12-strawberry-cake.webp" alt="" width="273" height="250" style="--h:250">
+      <img src="images/stickers/13-piping-bag-lets-bake.webp" alt="" width="305" height="255" style="--h:255">
+    </div>
+  </div>
+</div>
+
+
 
 <section class="alt">
   <div class="wrap">
@@ -117,6 +148,84 @@
 </section>
 
 
+<section class="gallery-section" id="gallery">
+  <div class="wrap gcarousel">
+    <div class="gc-head">
+      <div>
+        <p class="eyebrow" data-en="Gallery" data-vi="Thư Viện Ảnh">Gallery</p>
+        <h2 class="stitle" data-en="Cakes we've made" data-vi="Những chiếc bánh chúng tôi đã làm">Cakes we've made</h2>
+        <p class="sintro" data-en="A peek at recent celebration cakes — swipe through, or browse every photo in the gallery." data-vi="Một vài chiếc bánh kem gần đây — vuốt để xem, hoặc xem tất cả ảnh trong thư viện.">A peek at recent celebration cakes — swipe through, or browse every photo in the gallery.</p>
+      </div>
+      <div class="gc-arrows">
+        <button class="gc-arrow" type="button" data-gc-prev aria-label="Previous photo">‹</button>
+        <button class="gc-arrow" type="button" data-gc-next aria-label="Next photo">›</button>
+      </div>
+    </div>
+    <div class="gtrack">
+        <a class="gslide" href="gallery.html?tag=birthday">
+          <img src="images/gallery/cake-butterfly-birthday.jpg" width="933" height="1400" loading="lazy" decoding="async" alt="Pink floral birthday cake with butterflies and a rainbow topper">
+          <div class="g-cap"><p class="g-tag" data-en="Birthday" data-vi="Sinh Nhật">Birthday</p><p class="g-title" data-en="Butterfly &amp; rainbow birthday cake" data-vi="Bánh sinh nhật bướm &amp; cầu vồng">Butterfly &amp; rainbow birthday cake</p></div>
+        </a>
+        <a class="gslide" href="gallery.html?tag=wedding">
+          <img src="images/gallery/cake-wedding-ruffle.jpg" width="933" height="1400" loading="lazy" decoding="async" alt="White three-tier wedding cake with sculpted ruffles">
+          <div class="g-cap"><p class="g-tag" data-en="Wedding" data-vi="Đám Cưới">Wedding</p><p class="g-title" data-en="Three-tier ruffle wedding cake" data-vi="Bánh cưới 3 tầng cánh hoa">Three-tier ruffle wedding cake</p></div>
+        </a>
+        <a class="gslide" href="gallery.html?tag=cakes">
+          <img src="images/gallery/cake-floral-cross.jpg" width="933" height="1400" loading="lazy" decoding="async" alt="Cake with hand-piped purple flowers and a gold cross">
+          <div class="g-cap"><p class="g-tag" data-en="Cakes" data-vi="Bánh Kem">Cakes</p><p class="g-title" data-en="Hand-piped floral cake with gold cross" data-vi="Bánh vẽ hoa thủ công với thánh giá vàng">Hand-piped floral cake with gold cross</p></div>
+        </a>
+    </div>
+    <div class="gc-cta"><a class="cta-btn" href="gallery.html" data-en="View Full Gallery" data-vi="Xem Toàn Bộ Ảnh">View Full Gallery</a></div>
+  </div>
+</section>
+
+<section class="stats" aria-labelledby="statsTitle">
+  <div class="stats-sparks" aria-hidden="true"><span class="spark" style="--x:6%;--y:18%;--d:7s;--s:1.3rem">✦</span><span class="spark" style="--x:92%;--y:12%;--d:9s;--s:1.6rem">♥</span><span class="spark" style="--x:14%;--y:78%;--d:8s;--s:1.1rem">♥</span><span class="spark" style="--x:88%;--y:70%;--d:6s;--s:1.4rem">✦</span><span class="spark" style="--x:50%;--y:6%;--d:10s;--s:1.0rem">✦</span><span class="spark" style="--x:70%;--y:92%;--d:7s;--s:1.2rem">♥</span></div>
+  <div class="wrap">
+    <p class="eyebrow" data-en="by the numbers" data-vi="những con số">by the numbers</p>
+    <h2 class="stitle" id="statsTitle" data-en="Sweet milestones" data-vi="Những cột mốc ngọt ngào">Sweet milestones</h2>
+    <div class="stat-grid" data-countup>
+      <div class="stat" style="--i:0">
+        <img class="stat-stk" src="images/stickers/09-stand-mixer.webp" alt="" width="291" height="250">
+        <div class="stat-num"><span class="sr">1,000+</span><span aria-hidden="true"><span class="count" data-to="1000">1,000</span>+</span></div>
+        <p class="stat-label" data-en="Orders" data-vi="Đơn hàng">Orders</p>
+      </div>
+      <div class="stat" style="--i:1">
+        <img class="stat-stk" src="images/stickers/12-strawberry-cake.webp" alt="" width="273" height="250">
+        <div class="stat-num"><span class="sr">1,200+</span><span aria-hidden="true"><span class="count" data-to="1200">1,200</span>+</span></div>
+        <p class="stat-label" data-en="Cakes" data-vi="Bánh kem">Cakes</p>
+      </div>
+      <div class="stat" style="--i:2">
+        <img class="stat-stk" src="images/stickers/11-pastries.webp" alt="" width="336" height="241">
+        <div class="stat-num"><span class="sr">200+</span><span aria-hidden="true"><span class="count" data-to="200">200</span>+</span></div>
+        <p class="stat-label" data-en="Catering" data-vi="Catering">Catering</p>
+      </div>
+      <div class="stat" style="--i:3">
+        <img class="stat-stk" src="images/stickers/10-baking-utensils.webp" alt="" width="249" height="253">
+        <div class="stat-num"><span class="sr">100+</span><span aria-hidden="true"><span class="count" data-to="100">100</span>+</span></div>
+        <p class="stat-label" data-en="Wedding cakes" data-vi="Bánh cưới">Wedding cakes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt reviews" id="reviews">
+  <div class="wrap gcarousel">
+    <div class="gc-head">
+      <div>
+        <p class="eyebrow" data-en="reviews" data-vi="đánh giá">reviews</p>
+        <h2 class="stitle" data-en="What customers say" data-vi="Khách hàng nói gì">What customers say</h2>
+      </div>
+      <div class="gc-arrows">
+        <button class="gc-arrow" type="button" data-gc-prev aria-label="Previous review">‹</button>
+        <button class="gc-arrow" type="button" data-gc-next aria-label="Next review">›</button>
+      </div>
+    </div>
+    <!-- Cards are built from js/reviews-data.js (currently SAMPLE reviews — replace before launch). -->
+    <div class="gtrack" id="reviewTrack"></div>
+  </div>
+</section>
+
 <section class="alt dark">
   <div class="wrap">
     <p class="eyebrow" style="color:var(--sakura)" data-en="More From Us" data-vi="Thêm Nhiều Dịch Vụ">More From Us</p>
@@ -178,30 +287,33 @@
 </section>
 
 <footer data-en="Two Sisters Tampa — Custom Cakes · Asian-Inspired Desserts · Sweet Tables · Event Bars" data-vi="Two Sisters Tampa — Bánh Kem Đặt Riêng · Bánh Á Đông · Bàn Tiệc Ngọt · Quầy Sự Kiện">Two Sisters Tampa — Custom Cakes · Asian-Inspired Desserts · Sweet Tables · Event Bars</footer>
+
 <!-- Floating contact button. Replace the Facebook/Instagram/Messenger hrefs
      below with your real profile links (the placeholders won't resolve). -->
-<div class="fab-wrap" id="fabWrap">
-  <button class="fab-main" id="fabToggle" type="button" aria-expanded="false" aria-label="Contact us">
+<div class="fab-wrap open" id="fabWrap">
+  <button class="fab-main" id="fabToggle" type="button" aria-expanded="true" aria-label="Contact us">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
   </button>
   <a class="fab-item" href="tel:+17347371382" aria-label="Call +1 734 737 1382">
     <span class="fab-label">+1 734 737 1382</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
   </a>
-  <a class="fab-item" href="https://m.me/twosistersTampa" target="_blank" rel="noopener" aria-label="Message us on Messenger">
+  <a class="fab-item" href="https://m.me/twosisterstampa" target="_blank" rel="noopener" aria-label="Message us on Messenger">
     <span class="fab-label">Messenger</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.15 2 11.25c0 2.9 1.44 5.49 3.7 7.19V22l3.38-1.86c.9.25 1.87.38 2.92.38 5.52 0 10-4.15 10-9.27S17.52 2 12 2z"/><path d="M6.6 13.8l3.2-3.4 2.45 2.45L17.4 9l-3.2 3.4-2.45-2.45L6.6 13.8z"/></svg>
   </a>
-  <a class="fab-item" href="https://www.instagram.com/twosisters_tampa/" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
+  <a class="fab-item" href="https://instagram.com/twosisterstampa" target="_blank" rel="noopener" aria-label="Follow us on Instagram">
     <span class="fab-label">Instagram</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
   </a>
-  <a class="fab-item" href="Facebook" target="_blank" rel="noopener" aria-label="Visit our Facebook page">
+  <a class="fab-item" href="https://facebook.com/twosisterstampa" target="_blank" rel="noopener" aria-label="Visit our Facebook page">
     <span class="fab-label">Facebook</span>
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
   </a>
 </div>
 
+<script src="js/reviews-data.js"></script>
+<script src="js/reviews.js"></script>
 <script src="js/script.js"></script>
 </body>
 </html>

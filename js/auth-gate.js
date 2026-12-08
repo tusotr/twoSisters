@@ -6,15 +6,15 @@
   const cfg = window.TS_CONFIG || {};
   if (!(cfg.supabaseUrl && cfg.supabaseAnonKey && window.TSCloud)) return;
 
-  const css = '#tsGate{position:fixed;inset:0;z-index:9999;background:#FAF3E6;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Manrope,Arial,sans-serif;color:#2E2620}' +
-    '#tsGate form{width:100%;max-width:360px;background:#fff;border:1px solid rgba(46,38,32,.14);border-radius:20px;padding:26px 22px;display:grid;gap:12px;text-align:center}' +
-    '#tsGate img{height:84px;width:auto;margin:0 auto}#tsGate h1{font:600 1.35rem Fraunces,Georgia,serif;color:#3E2A3B;margin:0}' +
-    '#tsGate p{margin:0;font-size:.85rem;color:#8a7c6d}#tsGate label{display:grid;gap:5px;text-align:left;font-size:.8rem;font-weight:700;color:#3E2A3B}' +
-    '#tsGate input{font:inherit;font-size:.95rem;padding:11px 13px;border:1px solid rgba(46,38,32,.14);border-radius:10px;width:100%;box-sizing:border-box}' +
-    '#tsGate input:focus{outline:none;border-color:#4F5A38;box-shadow:0 0 0 3px rgba(79,90,56,.15)}' +
-    '#tsGate button{font:700 .95rem Manrope,Arial,sans-serif;background:#4F5A38;color:#FAF3E6;border:0;border-radius:999px;padding:13px;cursor:pointer}' +
+  const css = '#tsGate{position:fixed;inset:0;z-index:9999;background:#FFF9ED;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Lora,Georgia,serif;color:#536747}' +
+    '#tsGate form{width:100%;max-width:360px;background:#FFFDFA;border:1px solid rgba(83,103,71,.14);border-radius:20px;padding:26px 22px;display:grid;gap:12px;text-align:center}' +
+    '#tsGate img{height:84px;width:auto;margin:0 auto}#tsGate h1{font:600 1.35rem Archivo,Arial,sans-serif;color:#536747;margin:0}' +
+    '#tsGate p{margin:0;font-size:.85rem;color:#7A6258}#tsGate label{display:grid;gap:5px;text-align:left;font-size:.8rem;font-weight:700;color:#536747}' +
+    '#tsGate input{font:inherit;font-size:.95rem;padding:11px 13px;border:1px solid rgba(83,103,71,.14);border-radius:10px;width:100%;box-sizing:border-box}' +
+    '#tsGate input:focus{outline:none;border-color:#536747;box-shadow:0 0 0 3px rgba(83,103,71,.15)}' +
+    '#tsGate button{font:700 .95rem Lora,Georgia,serif;background:#536747;color:#FFF9ED;border:0;border-radius:999px;padding:13px;cursor:pointer}' +
     '#tsGate button[disabled]{opacity:.6}#tsGate .err{color:#8A3A2E;font-weight:600;min-height:1.2em}' +
-    '.tsout{background:none;border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600;color:#8a7c6d;padding:0}';
+    '.tsout{background:none;border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:600;color:#7A6258;padding:0}';
 
   function showGate(message) {
     if (document.getElementById('tsGate')) return;
@@ -50,6 +50,25 @@
     host.appendChild(b);
   }
 
+  // Signed in, but the login isn't on the staff list: saving would fail (and the list would look empty).
+  function checkStaff() {
+    TSCloud.isStaff().then((ok) => {
+      if (ok !== false || document.getElementById('tsStaffWarn')) return;
+      const who = TSCloud.user() || 'your account';
+      const sql = "insert into public.staff (email) values ('" + who + "') on conflict do nothing;";
+      const bar = document.createElement('div');
+      bar.id = 'tsStaffWarn'; bar.setAttribute('role', 'alert');
+      bar.style.cssText = 'position:sticky;top:0;z-index:5000;background:#FCE9E9;color:#7A2C22;border-bottom:2px solid #E56D6D;padding:12px 16px;font:600 14px/1.5 Lora,Georgia,serif;text-align:left';
+      bar.innerHTML = '<b>You’re signed in as ' + who.replace(/[<>&]/g, '') + ', but that email isn’t on the staff list</b>, so saving will fail and customers won’t show. ' +
+        'In Supabase → <b>SQL Editor</b>, run: <code style="background:#FFFDFA;padding:2px 6px;border-radius:6px;word-break:break-all;display:inline-block;margin-top:4px">' + sql.replace(/[<>&]/g, '') + '</code> ' +
+        '<button type="button" style="margin-left:6px;border:1px solid #7A2C22;background:#FFFDFA;border-radius:999px;padding:3px 12px;font:700 12px Lora,Georgia,serif;cursor:pointer">Copy</button>';
+      bar.querySelector('button').addEventListener('click', (e) => {
+        (navigator.clipboard ? navigator.clipboard.writeText(sql) : Promise.reject()).then(() => { e.target.textContent = 'Copied ✓'; }).catch(() => {});
+      });
+      document.body.insertBefore(bar, document.body.firstChild);
+    });
+  }
+
   window.addEventListener('ts-auth-lost', () => showGate('Your session expired — please sign in again.'));
-  document.addEventListener('DOMContentLoaded', () => { TSCloud.hasSession() ? addSignOut() : showGate(); });
+  document.addEventListener('DOMContentLoaded', () => { if (TSCloud.hasSession()) { addSignOut(); checkStaff(); } else showGate(); });
 })();

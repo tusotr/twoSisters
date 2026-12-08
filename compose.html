@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/compose.css">
 </head>
@@ -17,6 +17,7 @@
 <header class="c-top">
   <a class="brand" href="index.html"><img src="images/logo.png" alt="Two Sisters Tampa"></a>
   <div class="c-top-title"><strong>Compose order email</strong><span>Order confirmation</span></div>
+  <a class="c-back" href="customers.html">Customers</a>
   <a class="c-back" href="index.html">← Site</a>
 </header>
 
@@ -25,11 +26,13 @@
   <button type="button" data-view="preview" aria-pressed="false">Preview</button>
 </div>
 
+<div class="c-banner" id="custBanner" hidden></div>
+
 <main class="c-layout" id="layout" data-view="edit">
 
   <form class="c-form" id="composeForm" novalidate autocomplete="off">
 
-    <!-- <details class="c-setup" id="setupBox">
+    <details class="c-setup" id="setupBox">
       <summary><span>Set up sending (one-time)</span><em class="pill-state" id="sendState">Not set up</em></summary>
       <ol>
         <li>Create a free account at <a href="https://www.emailjs.com" target="_blank" rel="noopener">emailjs.com</a> → <b>Email Services → Add New Service → Gmail</b>, connect <b>cuccu771@gmail.com</b>, and copy the <b>Service ID</b>.</li>
@@ -38,7 +41,7 @@
         <li>Paste the three values into <code>js/compose.js</code> (top of the file, <code>EMAILJS</code>) and re-upload the site.</li>
       </ol>
       <p>Until then, <b>Copy for Gmail</b> works with no setup. See README §0.8 for security tips — keep this page private.</p>
-    </details> -->
+    </details>
 
     <fieldset class="c-group">
       <legend>Customer</legend>
@@ -84,11 +87,15 @@
 <div class="c-actions">
   <p class="c-status" id="cStatus" role="status" aria-live="polite"></p>
   <div class="c-btns">
-    <!-- <button type="button" class="cta-btn" id="btnSend">Send email</button> -->
+    <button type="button" class="cta-btn" id="btnSend">Send email</button>
     <button type="button" class="cta-btn ghost" id="btnCopy">Copy for Gmail</button>
   </div>
 </div>
 
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/store-supabase.js"></script>
+<script src="js/auth-gate.js"></script>
 <script src="js/compose.js"></script>
 </body>
 </html>

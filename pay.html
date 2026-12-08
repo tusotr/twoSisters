@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pay — Two Sisters Tampa</title>
+<meta name="description" content="Pay Two Sisters Tampa with Zelle or Venmo.">
+<meta property="og:title" content="Pay — Two Sisters Tampa">
+<meta property="og:image" content="https://twosistertampa.com/images/logo.png">
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/links.css">
+</head>
+<body class="links pay">
+
+<main class="l-wrap">
+  <div class="l-top l-top-split">
+    <a class="l-back" href="links.html" data-en="‹ links" data-vi="‹ liên kết">‹ links</a>
+    <div class="langtoggle"><button data-lang="en" class="active">EN</button><button data-lang="vi">VI</button></div>
+  </div>
+
+  <img class="p-stk" src="images/stickers/12-strawberry-cake.webp" alt="" width="273" height="250">
+  <h1 data-en="Pay" data-vi="Thanh toán">Pay</h1>
+  <p class="l-tag" data-en="Please add your name and event date in the payment note so we can match it to your order." data-vi="Vui lòng ghi tên và ngày sự kiện vào ghi chú thanh toán để chúng tôi đối chiếu với đơn hàng.">Please add your name and event date in the payment note so we can match it to your order.</p>
+
+  <!-- ===== Zelle. To change the number, edit the shown number AND its data-copy value. ===== -->
+  <section class="p-card p-zelle" aria-labelledby="zelleTitle">
+    <h2 id="zelleTitle" data-en="Zelle" data-vi="Zelle">Zelle</h2>
+    <p class="l-znum" id="zelleNumber" data-copy="7347371382">(734) 737-1382</p>
+    <button type="button" class="l-copy" id="copyZelle" data-en="Copy number" data-vi="Sao chép số" data-en-done="Copied ✓" data-vi-done="Đã sao chép ✓">Copy number</button>
+    <ol class="l-steps">
+      <li data-en="Open your bank’s app and choose Send with Zelle." data-vi="Mở ứng dụng ngân hàng và chọn gửi tiền bằng Zelle.">Open your bank’s app and choose Send with Zelle.</li>
+      <li data-en="Enter the phone number above." data-vi="Nhập số điện thoại ở trên.">Enter the phone number above.</li>
+      <li data-en="Add your name and event date in the note." data-vi="Ghi tên và ngày sự kiện vào phần ghi chú.">Add your name and event date in the note.</li>
+    </ol>
+  </section>
+
+  <!-- ===== Venmo QR. Save your Venmo QR image as images/pay/venmo-qr.png (see README).
+       This card stays hidden until that file exists. Optional: put your Venmo username
+       (no @) in data-venmo-user to also show an "Open in Venmo" button. ===== -->
+  <section class="p-card p-venmo" id="venmoCard" aria-labelledby="venmoTitle" hidden data-venmo-user="">
+    <h2 id="venmoTitle" data-en="Venmo" data-vi="Venmo">Venmo</h2>
+    <img class="p-qr" id="venmoQr" src="images/pay/venmo-qr.png" alt="Venmo QR code for Two Sisters Tampa" width="240" height="240"
+         onload="document.getElementById('venmoCard').hidden=false" onerror="this.remove()">
+    <p class="p-note" data-en="Scan with your phone’s camera or the Venmo app." data-vi="Quét bằng camera điện thoại hoặc ứng dụng Venmo.">Scan with your phone’s camera or the Venmo app.</p>
+    <a class="l-copy p-vlink" id="venmoLink" href="#" target="_blank" rel="noopener" hidden><span data-en="Open in Venmo" data-vi="Mở trong Venmo">Open in Venmo</span> <span id="venmoHandle"></span></a>
+  </section>
+
+  <p class="l-call"><a href="tel:+17347371382" data-en="questions? call or text +1 734 737 1382" data-vi="cần hỏi? gọi hoặc nhắn +1 734 737 1382">questions? call or text +1 734 737 1382</a></p>
+</main>
+
+<script src="js/script.js"></script>
+<script src="js/links.js"></script>
+</body>
+</html>

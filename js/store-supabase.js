@@ -75,6 +75,10 @@
       if (!r.ok) {
         let msg = '';
         try { const j = await r.clone().json(); msg = j.message || j.error || j.msg || ''; } catch (e) {}
+        if (/row-level security/i.test(msg)) {
+          const who = (session && session.email) || 'your account';
+          throw new Error('Supabase blocked this: ' + who + ' isn’t on the staff list. In Supabase → SQL Editor run:  insert into public.staff (email) values (\'' + who + '\');');
+        }
         throw new Error(msg || ('Request failed (' + r.status + ')'));
       }
       return r;
@@ -104,6 +108,13 @@
     signIn: signIn,
     signOut: signOut,
     hasSession: () => !!session,
+    // true = this login is on the staff list, false = it isn't, null = couldn't tell
+    async isStaff() {
+      try {
+        const r = await api('/rest/v1/rpc/is_staff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+        return (await r.json()) === true;
+      } catch (e) { return null; }
+    },
     user: () => (session && session.email) || '',
 
     async list() {
