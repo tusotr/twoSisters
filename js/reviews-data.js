@@ -22,7 +22,7 @@ window.REVIEWS = [
     text: 'Bánh bông lan trứng muối ngon quá, mềm và đúng vị. Cả nhà ăn hết sạch luôn!',
     name: 'Chị Hương', detail: 'Bông lan trứng muối · Tampa' },
   { rating: 5, lang: 'en', dummy: true,
-    text: 'I ordered a mâm cúng set for my parents’ anniversary. Everything was fresh and arranged so nicely.',
+    text: 'I ordered a mâm cúng set for my baby full month celebration. Everything was fresh and arranged so nicely.',
     name: 'Kim N.', detail: 'Mâm cúng · Brandon' },
   { rating: 5, lang: 'en', dummy: true,
     text: 'The macarons and dessert table made our baby shower feel so special. Easy to work with from start to finish.',
