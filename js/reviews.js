@@ -17,7 +17,7 @@
       '<div class="stars" role="img" aria-label="' + n + ' out of 5 stars">' + stars + '</div>' +
       '<blockquote lang="' + (r.lang === 'vi' ? 'vi' : 'en') + '">' + esc(r.text) + '</blockquote>' +
       '<figcaption class="who"><strong>' + esc(r.name) + '</strong>' + (r.detail ? '<span>' + esc(r.detail) + '</span>' : '') + '</figcaption>' +
-      (r.dummy ? '<span class="sample" data-en="sample review" data-vi="đánh giá mẫu">sample review</span>' : '') +
+      (r.dummy ? '' : '') +
       '</figure>';
   }).join('');
 })();
