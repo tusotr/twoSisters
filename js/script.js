@@ -257,11 +257,12 @@ document.addEventListener('DOMContentLoaded', function () {
         form.reset();
       })
       .catch(function (err) {
+        console.log('test', err);
         if (timeoutId) clearTimeout(timeoutId);
         if (!status) return;
         status.classList.add('error');
         var reason = (err && err.name === 'AbortError') ? t('timeout') : t('sendingFail');
-        status.innerHTML = reason + ' ' + t('emailDirectly') + ' <a href="mailto:cuccu771@gmail.com">cuccu771@gmail.com</a>.';
+        status.innerHTML = reason + ' ' + t('emailDirectly') + ' <a href="mailto:lien.nguyen5468@gmail.com">lien.nguyen5468@gmail.com</a>.';
       })
       .finally(function () {
         if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.getAttribute('data-' + lang()) || 'Send Quote Request'; }
