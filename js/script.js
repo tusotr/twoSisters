@@ -257,7 +257,6 @@ document.addEventListener('DOMContentLoaded', function () {
         form.reset();
       })
       .catch(function (err) {
-        console.log('test', err);
         if (timeoutId) clearTimeout(timeoutId);
         if (!status) return;
         status.classList.add('error');
